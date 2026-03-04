@@ -1,0 +1,38 @@
+training:
+  n_episodes: 200
+  episode_minutes: 10080
+  random_seed: 42
+  test_size: 0.15
+  val_size: 0.15
+  horizon_minutes: 60
+
+data:
+  output_parquet: data/training/training_dataset.parquet
+  artifacts_dir: data/training/artifacts
+  plots_dir: data/training/plots
+
+randomization:
+  sulfur_in_min: 14.0
+  sulfur_in_max: 36.0
+  catalyst_decay_mult_min: 0.6
+  catalyst_decay_mult_max: 1.6
+  fouling_mult_min: 0.6
+  fouling_mult_max: 1.8
+  production_noise_sigma_min: 0.008
+  production_noise_sigma_max: 0.05
+  feed_cracker_min: 55.0
+  feed_cracker_max: 105.0
+  feed_treater_min: 50.0
+  feed_treater_max: 110.0
+
+model_hyperparameters:
+  n_estimators: 220
+  max_depth: 5
+  learning_rate: 0.06
+  subsample: 0.9
+  colsample_bytree: 0.9
+  random_state: 42
+
+evaluation:
+  optimizer_episodes: 12
+  optimizer_episode_minutes: 1440

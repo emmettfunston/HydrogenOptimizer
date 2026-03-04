@@ -1,0 +1,15 @@
+[project]
+name = "refinery-h2-copilot"
+version = "0.1.0"
+description = "Monorepo workspace for refinery hydrogen copilot MVP"
+requires-python = ">=3.11"
+
+dependencies = []
+
+[tool.uv.workspace]
+members = [
+  "packages/common",
+  "packages/simulator",
+  "packages/copilot",
+  "packages/training",
+]

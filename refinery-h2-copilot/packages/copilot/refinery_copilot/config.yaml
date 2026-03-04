@@ -1,0 +1,8 @@
+h2_risk:
+  p_threshold: 11.0
+  horizon_minutes: 60
+  feature_window_minutes: 120
+  train_episodes: 250
+  episode_minutes: 1440
+  model_path: data/training/artifacts/h2_constraint_risk.joblib
+  random_seed: 42

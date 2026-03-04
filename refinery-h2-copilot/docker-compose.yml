@@ -1,0 +1,36 @@
+services:
+  simulator:
+    build:
+      context: .
+      dockerfile: docker/simulator.Dockerfile
+    env_file: .env
+    ports:
+      - "8001:8001"
+      - "4840:4840"
+    volumes:
+      - ./logs:/app/logs
+
+  copilot-api:
+    build:
+      context: .
+      dockerfile: docker/copilot.Dockerfile
+    env_file: .env
+    depends_on:
+      - simulator
+    ports:
+      - "8002:8002"
+    volumes:
+      - ./data/training/artifacts:/app/artifacts
+
+  ui:
+    build:
+      context: .
+      dockerfile: docker/ui.Dockerfile
+    env_file: .env
+    depends_on:
+      - simulator
+      - copilot-api
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./data/training/artifacts:/app/artifacts
